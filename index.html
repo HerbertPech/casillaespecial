@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Misión ODS: Guardianes de la Agenda 2030</title>
+  <style>
+    :root{
+      --azul:#0b3d91;
+      --azul2:#1056c8;
+      --naranja:#ff8a00;
+      --naranja2:#ffb347;
+      --verde:#20a66b;
+      --rojo:#d64545;
+      --gris:#f4f7fb;
+      --gris2:#e7edf7;
+      --texto:#1e293b;
+      --blanco:#ffffff;
+      --sombra:0 14px 35px rgba(15, 23, 42, .16);
+      --radio:22px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,138,0,.20), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(16,86,200,.22), transparent 32%),
+        linear-gradient(135deg, #eef5ff 0%, #fff8ee 100%);
+      color:var(--texto);
+      min-height:100vh;
+    }
+
+    .app{
+      width:min(1180px, 94vw);
+      margin:28px auto;
+    }
+
+    .hero{
+      background:linear-gradient(135deg, var(--azul) 0%, var(--azul2) 56%, #0f766e 100%);
+      color:white;
+      border-radius:30px;
+      padding:30px;
+      box-shadow:var(--sombra);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      right:-90px;
+      top:-90px;
+      width:260px;
+      height:260px;
+      background:rgba(255,255,255,.12);
+      border-radius:50%;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.4fr .8fr;
+      gap:24px;
+      align-items:center;
+      position:relative;
+      z-index:1;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      background:rgba(255,255,255,.14);
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:.9rem;
+      letter-spacing:.02em;
+    }
+
+    h1{
+      margin:16px 0 10px;
+      font-size:clamp(2rem, 5vw, 4rem);
+      line-height:1;
+    }
+
+    .subtitle{
+      font-size:1.08rem;
+      max-width:760px;
+      color:#e9f2ff;
+      line-height:1.55;
+    }
+
+    .hero-card{
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.22);
+      border-radius:24px;
+      padding:20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card strong{
+      display:block;
+      font-size:1.2rem;
+      margin-bottom:8px;
+    }
+
+    .small{
+      font-size:.9rem;
+      color:#d9e6ff;
+      line-height:1.45;
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns: 310px 1fr;
+      gap:22px;
+      margin-top:22px;
+    }
+
+    .panel, .game-card{
+      background:rgba(255,255,255,.88);
+      border:1px solid rgba(255,255,255,.8);
+      border-radius:var(--radio);
+      box-shadow:var(--sombra);
+    }
+
+    .panel{
+      padding:20px;
+      align-self:start;
+      position:sticky;
+      top:16px;
+    }
+
+    .stat{
+      display:grid;
+      grid-template-columns: 44px 1fr;
+      gap:12px;
+      align-items:center;
+      padding:12px;
+      border-radius:18px;
+      background:#f8fbff;
+      border:1px solid var(--gris2);
+      margin-bottom:12px;
+    }
+
+    .stat-icon{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg, var(--naranja), var(--naranja2));
+      color:white;
+      font-weight:900;
+      font-size:1.15rem;
+    }
+
+    .stat-label{
+      font-size:.78rem;
+      text-transform:uppercase;
+      color:#64748b;
+      font-weight:800;
+      letter-spacing:.05em;
+    }
+
+    .stat-value{
+      font-size:1.18rem;
+      font-weight:900;
+      color:#0f172a;
+    }
+
+    .progress-wrap{
+      margin:18px 0;
+    }
+
+    .progress-header{
+      display:flex;
+      justify-content:space-between;
+      font-weight:800;
+      font-size:.86rem;
+      color:#334155;
+      margin-bottom:8px;
+    }
+
+    .progress{
+      height:16px;
+      background:#dfe8f6;
+      border-radius:999px;
+      overflow:hidden;
+    }
+
+    .progress-bar{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg, var(--naranja), var(--verde));
+      border-radius:999px;
+      transition:width .5s ease;
+    }
+
+    .badges{
+      display:grid;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .badge{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:16px;
+      background:#f8fbff;
+      border:1px solid var(--gris2);
+      color:#94a3b8;
+      font-weight:800;
+    }
+
+    .badge.unlocked{
+      color:#0f172a;
+      border-color:rgba(32,166,107,.45);
+      background:linear-gradient(135deg, rgba(32,166,107,.12), rgba(255,138,0,.10));
+    }
+
+    .badge span:first-child{
+      width:30px;
+      height:30px;
+      border-radius:10px;
+      display:grid;
+      place-items:center;
+      background:#e2e8f0;
+    }
+
+    .badge.unlocked span:first-child{
+      background:var(--verde);
+      color:white;
+    }
+
+    .game-card{
+      padding:26px;
+      min-height:600px;
+    }
+
+    .mission-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:16px;
+      margin-bottom:18px;
+    }
+
+    .mission-kicker{
+      color:var(--naranja);
+      text-transform:uppercase;
+      font-weight:900;
+      letter-spacing:.08em;
+      font-size:.82rem;
+    }
+
+    .mission-title{
+      margin:6px 0 6px;
+      font-size:clamp(1.6rem, 3vw, 2.35rem);
+      line-height:1.05;
+      color:#0f172a;
+    }
+
+    .mission-text{
+      font-size:1.02rem;
+      line-height:1.65;
+      color:#475569;
+      max-width:850px;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:#fff7ed;
+      color:#9a3412;
+      font-weight:900;
+      font-size:.88rem;
+      white-space:nowrap;
+      border:1px solid #fed7aa;
+    }
+
+    .planet{
+      display:grid;
+      grid-template-columns: 120px 1fr;
+      gap:18px;
+      align-items:center;
+      background:linear-gradient(135deg, #eef6ff, #fff7ed);
+      border:1px solid #dce8f8;
+      border-radius:24px;
+      padding:18px;
+      margin:18px 0;
+    }
+
+    .planet-icon{
+      width:110px;
+      height:110px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(145deg, #1d4ed8, #22c55e);
+      box-shadow:inset -14px -18px 30px rgba(0,0,0,.16);
+      font-size:3.8rem;
+    }
+
+    .btn-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:22px;
+    }
+
+    button{
+      border:none;
+      cursor:pointer;
+      font:inherit;
+    }
+
+    .btn{
+      padding:13px 18px;
+      border-radius:16px;
+      background:linear-gradient(135deg, var(--azul), var(--azul2));
+      color:white;
+      font-weight:900;
+      box-shadow:0 8px 18px rgba(16,86,200,.24);
+      transition:.2s transform ease, .2s box-shadow ease, .2s opacity ease;
+    }
+
+    .btn:hover{transform:translateY(-2px); box-shadow:0 12px 22px rgba(16,86,200,.30)}
+    .btn:disabled{opacity:.45; cursor:not-allowed; transform:none; box-shadow:none}
+
+    .btn.secondary{
+      background:#e2e8f0;
+      color:#0f172a;
+      box-shadow:none;
+    }
+
+    .btn.warning{
+      background:linear-gradient(135deg, var(--naranja), var(--naranja2));
+      color:#43220a;
+      box-shadow:0 8px 18px rgba(255,138,0,.22);
+    }
+
+    .answers{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap:14px;
+      margin-top:24px;
+    }
+
+    .answer{
+      text-align:left;
+      background:white;
+      border:2px solid #dbe5f2;
+      border-radius:20px;
+      padding:16px;
+      min-height:74px;
+      font-weight:800;
+      color:#253247;
+      transition:.18s;
+    }
+
+    .answer:hover{
+      transform:translateY(-2px);
+      border-color:var(--azul2);
+      box-shadow:0 10px 18px rgba(15,23,42,.08);
+    }
+
+    .answer.selected{
+      border-color:var(--naranja);
+      background:#fff7ed;
+    }
+
+    .answer.correct{
+      border-color:var(--verde);
+      background:#ecfdf5;
+    }
+
+    .answer.incorrect{
+      border-color:var(--rojo);
+      background:#fef2f2;
+    }
+
+    .multi-grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:12px;
+      margin-top:20px;
+    }
+
+    .chip{
+      padding:14px;
+      border-radius:18px;
+      border:2px solid #dbe5f2;
+      background:white;
+      font-weight:850;
+      min-height:68px;
+      transition:.18s;
+    }
+
+    .chip:hover{transform:translateY(-2px)}
+    .chip.selected{
+      border-color:var(--naranja);
+      background:#fff7ed;
+    }
+    .chip.correct{
+      border-color:var(--verde);
+      background:#ecfdf5;
+    }
+    .chip.incorrect{
+      border-color:var(--rojo);
+      background:#fef2f2;
+    }
+
+    .match-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      margin-top:20px;
+    }
+
+    .match-card{
+      background:#f8fbff;
+      border:1px solid #dce8f8;
+      padding:16px;
+      border-radius:20px;
+    }
+
+    .match-card label{
+      display:block;
+      font-weight:900;
+      margin-bottom:10px;
+      color:#0f172a;
+      line-height:1.35;
+    }
+
+    select, textarea, input{
+      width:100%;
+      border:2px solid #dbe5f2;
+      border-radius:15px;
+      padding:13px 14px;
+      font:inherit;
+      background:white;
+      color:#0f172a;
+      outline:none;
+    }
+
+    select:focus, textarea:focus, input:focus{
+      border-color:var(--azul2);
+      box-shadow:0 0 0 4px rgba(16,86,200,.12);
+    }
+
+    textarea{
+      min-height:94px;
+      resize:vertical;
+      line-height:1.5;
+    }
+
+    .feedback{
+      margin-top:20px;
+      padding:16px;
+      border-radius:18px;
+      background:#eff6ff;
+      border:1px solid #bfdbfe;
+      color:#1e3a8a;
+      font-weight:750;
+      display:none;
+      line-height:1.45;
+    }
+
+    .feedback.good{
+      background:#ecfdf5;
+      border-color:#bbf7d0;
+      color:#065f46;
+    }
+
+    .feedback.bad{
+      background:#fef2f2;
+      border-color:#fecaca;
+      color:#991b1b;
+    }
+
+    .result-box{
+      margin-top:20px;
+      background:linear-gradient(135deg, #f8fbff, #fff7ed);
+      border:1px solid #dce8f8;
+      border-radius:22px;
+      padding:20px;
+    }
+
+    .certificate{
+      background:white;
+      border:3px dashed var(--naranja);
+      border-radius:24px;
+      padding:24px;
+      text-align:center;
+      margin-top:18px;
+    }
+
+    .certificate h2{
+      margin:0 0 8px;
+      font-size:2rem;
+      color:var(--azul);
+    }
+
+    .rubric{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .rubric div{
+      background:white;
+      border:1px solid #dbe5f2;
+      border-radius:16px;
+      padding:12px;
+      font-size:.9rem;
+    }
+
+    .ods-icons{
+      display:grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap:10px;
+      margin-top:16px;
+    }
+
+    .ods-icon{
+      color:white;
+      min-height:72px;
+      border-radius:16px;
+      padding:9px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      font-weight:900;
+      font-size:.74rem;
+      line-height:1.05;
+      box-shadow:0 8px 18px rgba(15,23,42,.10);
+    }
+
+    .ods-icon b{
+      font-size:1.1rem;
+    }
+
+    .ods1{background:#e5243b}.ods2{background:#dda63a}.ods3{background:#4c9f38}.ods4{background:#c5192d}
+    .ods5{background:#ff3a21}.ods6{background:#26bde2}.ods7{background:#fcc30b;color:#1f2937}.ods8{background:#a21942}
+    .ods9{background:#fd6925}.ods10{background:#dd1367}.ods11{background:#fd9d24}.ods12{background:#bf8b2e}
+    .ods13{background:#3f7e44}.ods14{background:#0a97d9}.ods15{background:#56c02b}.ods16{background:#00689d}
+    .ods17{background:#19486a}
+
+
+    .leaderboard{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0 10px;
+      margin-top:14px;
+    }
+
+    .leaderboard th{
+      text-align:left;
+      font-size:.78rem;
+      text-transform:uppercase;
+      letter-spacing:.06em;
+      color:#64748b;
+      padding:0 10px;
+    }
+
+    .leaderboard td{
+      background:white;
+      border-top:1px solid #dbe5f2;
+      border-bottom:1px solid #dbe5f2;
+      padding:12px 10px;
+      font-weight:750;
+    }
+
+    .leaderboard td:first-child{
+      border-left:1px solid #dbe5f2;
+      border-radius:14px 0 0 14px;
+      width:54px;
+      text-align:center;
+      font-weight:950;
+      color:var(--azul);
+    }
+
+    .leaderboard td:last-child{
+      border-right:1px solid #dbe5f2;
+      border-radius:0 14px 14px 0;
+    }
+
+    .leaderboard .top1 td{
+      background:linear-gradient(135deg, #fff7ed, #ffffff);
+      border-color:#fed7aa;
+    }
+
+    .leaderboard-empty{
+      padding:18px;
+      border-radius:18px;
+      background:white;
+      border:1px dashed #cbd5e1;
+      color:#64748b;
+      font-weight:750;
+      margin-top:12px;
+    }
+
+    .mini-note{
+      font-size:.9rem;
+      color:#64748b;
+      line-height:1.5;
+      margin-top:10px;
+    }
+
+    .toast{
+      position:fixed;
+      right:22px;
+      bottom:22px;
+      background:#0f172a;
+      color:white;
+      padding:14px 18px;
+      border-radius:16px;
+      box-shadow:var(--sombra);
+      opacity:0;
+      transform:translateY(12px);
+      transition:.25s;
+      z-index:30;
+      max-width:min(360px, 90vw);
+      font-weight:800;
+    }
+
+    .toast.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .hidden{display:none !important;}
+
+    @media (max-width:900px){
+      .hero-grid, .layout, .planet, .match-grid{
+        grid-template-columns:1fr;
+      }
+      .panel{
+        position:relative;
+        top:0;
+      }
+      .answers, .multi-grid{
+        grid-template-columns:1fr;
+      }
+      .rubric{
+        grid-template-columns:1fr 1fr;
+      }
+      .ods-icons{
+        grid-template-columns:repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width:520px){
+      .app{width:96vw; margin:12px auto}
+      .hero, .game-card, .panel{border-radius:20px; padding:18px}
+      .rubric, .ods-icons{grid-template-columns:1fr 1fr}
+
+      .leaderboard{
+        font-size:.82rem;
+      }
+      .leaderboard th:nth-child(4), .leaderboard td:nth-child(4),
+      .leaderboard th:nth-child(6), .leaderboard td:nth-child(6){
+        display:none;
+      }
+
+      .mission-top{display:block}
+      .pill{margin-top:10px}
+    }
+
+    @media print{
+      body{background:white}
+      .hero, .panel, .btn-row, .answers, .multi-grid, .match-grid, .feedback{display:none !important}
+      .layout{display:block}
+      .game-card{box-shadow:none; border:none}
+      .certificate{border:2px solid #111}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">🎮 Actividad gamificada · Desarrollo Sustentable</div>
+          <h1>Misión ODS</h1>
+          <p class="subtitle">Conviértete en Guardián de la Agenda 2030. Supera misiones, gana puntos, desbloquea insignias y diseña una acción real para tu escuela o comunidad.</p>
+        </div>
+        <div class="hero-card">
+          <strong>Objetivo del juego</strong>
+          <p class="small">Identificar qué son los ODS, relacionarlos con problemas reales y proponer una acción sostenible medible.</p>
+          <p class="small"><b>Tiempo:</b> 25 a 35 minutos · <b>Modalidad:</b> individual o equipos.</p>
+        </div>
+      </div>
+    </section>
+
+    <main class="layout">
+      <aside class="panel" aria-label="Panel de progreso">
+        <div class="stat">
+          <div class="stat-icon">XP</div>
+          <div>
+            <div class="stat-label">Puntaje</div>
+            <div class="stat-value"><span id="score">0</span> / 900</div>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">🏆</div>
+          <div>
+            <div class="stat-label">Rango actual</div>
+            <div class="stat-value" id="rank">Aspirante ODS</div>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon">🚩</div>
+          <div>
+            <div class="stat-label">Misión</div>
+            <div class="stat-value"><span id="missionNumber">0</span> / 5</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span>Avance</span>
+            <span id="progressLabel">0%</span>
+          </div>
+          <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+        </div>
+
+        <div class="stat-label" style="margin-top:18px;">Insignias</div>
+        <div class="badges">
+          <div class="badge" id="badge1"><span>🔎</span><span>Explorador ODS</span></div>
+          <div class="badge" id="badge2"><span>🌐</span><span>Conector Global</span></div>
+          <div class="badge" id="badge3"><span>🧭</span><span>Tomador de Decisiones</span></div>
+          <div class="badge" id="badge4"><span>🌱</span><span>Agente de Cambio</span></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn secondary" onclick="resetGame()">Reiniciar juego</button>
+        </div>
+      </aside>
+
+      <section class="game-card" id="game"></section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const state = {
+      screen: 0,
+      score: 0,
+      badges: [false, false, false, false],
+      completed: {
+        q1:false, multi:false, match:false, scenario:false, final:false
+      },
+      student: "",
+      proposal: {
+        problema:"",
+        ods:"",
+        accion:"",
+        indicador:""
+      },
+      savedToLeaderboard: false,
+      gameId: Date.now().toString() + Math.random().toString(16).slice(2)
+    };
+
+    const maxScore = 900;
+
+    const odsOptions = [
+      "ODS 1 Fin de la pobreza",
+      "ODS 2 Hambre cero",
+      "ODS 3 Salud y bienestar",
+      "ODS 4 Educación de calidad",
+      "ODS 5 Igualdad de género",
+      "ODS 6 Agua limpia y saneamiento",
+      "ODS 7 Energía asequible y no contaminante",
+      "ODS 8 Trabajo decente y crecimiento económico",
+      "ODS 9 Industria, innovación e infraestructura",
+      "ODS 10 Reducción de las desigualdades",
+      "ODS 11 Ciudades y comunidades sostenibles",
+      "ODS 12 Producción y consumo responsables",
+      "ODS 13 Acción por el clima",
+      "ODS 14 Vida submarina",
+      "ODS 15 Vida de ecosistemas terrestres",
+      "ODS 16 Paz, justicia e instituciones sólidas",
+      "ODS 17 Alianzas para lograr los objetivos"
+    ];
+
+    function save(){
+      localStorage.setItem("misionODS", JSON.stringify(state));
+    }
+
+    function load(){
+      const saved = localStorage.getItem("misionODS");
+      if(saved){
+        try{
+          const parsed = JSON.parse(saved);
+          Object.assign(state, parsed);
+        }catch(e){}
+      }
+    }
+
+    function resetGame(){
+      localStorage.removeItem("misionODS");
+      state.screen = 0;
+      state.score = 0;
+      state.badges = [false, false, false, false];
+      state.completed = {q1:false, multi:false, match:false, scenario:false, final:false};
+      state.student = "";
+      state.proposal = {problema:"", ods:"", accion:"", indicador:""};
+      state.savedToLeaderboard = false;
+      state.gameId = Date.now().toString() + Math.random().toString(16).slice(2);
+      render();
+      showToast("Juego reiniciado.");
+    }
+
+    function showToast(message){
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(()=>toast.classList.remove("show"), 2400);
+    }
+
+    function updatePanel(){
+      document.getElementById("score").textContent = state.score;
+      document.getElementById("rank").textContent = getRank();
+      document.getElementById("missionNumber").textContent = Math.min(state.screen,5);
+      const progress = Math.round((Math.min(state.screen,5)/5)*100);
+      document.getElementById("progressBar").style.width = progress + "%";
+      document.getElementById("progressLabel").textContent = progress + "%";
+      state.badges.forEach((b,i)=>{
+        document.getElementById("badge"+(i+1)).classList.toggle("unlocked", b);
+      });
+    }
+
+    function getRank(){
+      if(state.score >= 701) return "Líder de cambio sostenible";
+      if(state.score >= 401) return "Guardián de la Agenda 2030";
+      if(state.score >= 201) return "Analista sostenible";
+      if(state.score >= 1) return "Explorador ODS";
+      return "Aspirante ODS";
+    }
+
+    function addScore(points){
+      state.score = Math.min(maxScore, state.score + points);
+      save();
+      updatePanel();
+    }
+
+    function unlockBadge(index, message){
+      if(!state.badges[index]){
+        state.badges[index] = true;
+        showToast("Insignia desbloqueada: " + message);
+      }
+      save();
+      updatePanel();
+    }
+
+    function setScreen(n){
+      state.screen = n;
+      save();
+      render();
+    }
+
+    function gameShell(kicker, title, text, content, pointsLabel=""){
+      return `
+        <div class="mission-top">
+          <div>
+            <div class="mission-kicker">${kicker}</div>
+            <h2 class="mission-title">${title}</h2>
+            <p class="mission-text">${text}</p>
+          </div>
+          ${pointsLabel ? `<div class="pill">⭐ ${pointsLabel}</div>` : ""}
+        </div>
+        ${content}
+      `;
+    }
+
+    function render(){
+      updatePanel();
+      const game = document.getElementById("game");
+      if(state.screen === 0) game.innerHTML = introScreen();
+      if(state.screen === 1) game.innerHTML = mission1();
+      if(state.screen === 2) game.innerHTML = mission2();
+      if(state.screen === 3) game.innerHTML = mission3();
+      if(state.screen === 4) game.innerHTML = mission4();
+      if(state.screen === 5) game.innerHTML = mission5();
+      if(state.screen === 6) game.innerHTML = finalScreen();
+    }
+
+    function introScreen(){
+      return gameShell(
+        "Inicio de la misión",
+        "Guardianes de la Agenda 2030",
+        "El planeta enfrenta pobreza, desigualdad, contaminación y consumo irresponsable. Tu misión es activar el Mapa de los ODS superando cinco retos.",
+        `
+        <div class="planet">
+          <div class="planet-icon">🌎</div>
+          <div>
+            <h3>Reglas del juego</h3>
+            <p>Completa cada misión. Recibirás puntos, retroalimentación inmediata, niveles de avance e insignias. Al final, elaborarás una acción sostenible aplicable a tu entorno.</p>
+            <label for="studentName"><b>Nombre del jugador o equipo</b></label>
+            <input id="studentName" placeholder="Ejemplo: Equipo Guardianes Verdes" value="${state.student || ""}" oninput="state.student=this.value; save();">
+          </div>
+        </div>
+
+        <div class="ods-icons" aria-label="Objetivos de Desarrollo Sostenible">
+          <div class="ods-icon ods1"><b>1</b>Fin de la pobreza</div>
+          <div class="ods-icon ods2"><b>2</b>Hambre cero</div>
+          <div class="ods-icon ods3"><b>3</b>Salud y bienestar</div>
+          <div class="ods-icon ods4"><b>4</b>Educación de calidad</div>
+          <div class="ods-icon ods5"><b>5</b>Igualdad de género</div>
+          <div class="ods-icon ods6"><b>6</b>Agua limpia</div>
+          <div class="ods-icon ods7"><b>7</b>Energía limpia</div>
+          <div class="ods-icon ods8"><b>8</b>Trabajo decente</div>
+          <div class="ods-icon ods9"><b>9</b>Innovación</div>
+          <div class="ods-icon ods10"><b>10</b>Menos desigualdad</div>
+          <div class="ods-icon ods11"><b>11</b>Comunidades sostenibles</div>
+          <div class="ods-icon ods12"><b>12</b>Consumo responsable</div>
+          <div class="ods-icon ods13"><b>13</b>Acción climática</div>
+          <div class="ods-icon ods14"><b>14</b>Vida submarina</div>
+          <div class="ods-icon ods15"><b>15</b>Ecosistemas terrestres</div>
+          <div class="ods-icon ods16"><b>16</b>Paz y justicia</div>
+          <div class="ods-icon ods17"><b>17</b>Alianzas</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn warning" onclick="setScreen(1)">Iniciar misión</button>
+        </div>
+        `
+      );
+    }
+
+    function mission1(){
+      return gameShell(
+        "Misión 1",
+        "Activa el mapa de la Agenda 2030",
+        "Selecciona la respuesta correcta. Esta pregunta mide comprensión inicial del propósito general de los ODS.",
+        `
+        <h3>¿Qué busca principalmente la Agenda 2030?</h3>
+        <div class="answers" id="answers1">
+          <button class="answer" onclick="selectSingle(this, false)">Promover solo el crecimiento económico de los países.</button>
+          <button class="answer" onclick="selectSingle(this, true)">Orientar acciones globales para atender problemas sociales, ambientales y económicos.</button>
+          <button class="answer" onclick="selectSingle(this, false)">Sustituir las leyes nacionales de cada país.</button>
+          <button class="answer" onclick="selectSingle(this, false)">Crear competencias entre países para ver quién contamina menos.</button>
+        </div>
+        <div class="feedback" id="feedback1"></div>
+        <div class="btn-row">
+          <button class="btn secondary" onclick="setScreen(0)">Regresar</button>
+          <button class="btn" id="next1" onclick="setScreen(2)" ${state.completed.q1 ? "" : "disabled"}>Siguiente misión</button>
+        </div>
+        `,
+        "100 puntos"
+      );
+    }
+
+    function selectSingle(btn, correct){
+      if(state.completed.q1) return;
+      const all = document.querySelectorAll("#answers1 .answer");
+      all.forEach(a=>a.disabled = true);
+      btn.classList.add(correct ? "correct" : "incorrect");
+      const feedback = document.getElementById("feedback1");
+      feedback.style.display = "block";
+      feedback.className = "feedback " + (correct ? "good" : "bad");
+
+      if(correct){
+        feedback.textContent = "Correcto. La Agenda 2030 articula objetivos comunes para enfrentar problemas globales desde una visión social, económica y ambiental.";
+        addScore(100);
+        unlockBadge(0, "Explorador ODS");
+      }else{
+        feedback.textContent = "Respuesta incorrecta. La Agenda 2030 no es una competencia ni sustituye leyes nacionales; orienta esfuerzos para mejorar el desarrollo sostenible.";
+      }
+      state.completed.q1 = true;
+      save();
+      document.getElementById("next1").disabled = false;
+    }
+
+    function mission2(){
+      return gameShell(
+        "Misión 2",
+        "Detecta temas que sí pertenecen a los ODS",
+        "Selecciona todos los temas que forman parte del enfoque de los Objetivos de Desarrollo Sostenible. Esta misión mide reconocimiento conceptual.",
+        `
+        <h3>Marca las opciones correctas</h3>
+        <div class="multi-grid" id="multi">
+          <button class="chip" data-correct="true">Pobreza</button>
+          <button class="chip" data-correct="true">Educación de calidad</button>
+          <button class="chip" data-correct="false">Consumo ilimitado</button>
+          <button class="chip" data-correct="true">Igualdad de género</button>
+          <button class="chip" data-correct="true">Acción por el clima</button>
+          <button class="chip" data-correct="false">Competencia sin ética</button>
+          <button class="chip" data-correct="true">Agua limpia y saneamiento</button>
+          <button class="chip" data-correct="false">Uso irresponsable de recursos</button>
+          <button class="chip" data-correct="true">Trabajo decente</button>
+        </div>
+        <div class="feedback" id="feedback2"></div>
+        <div class="btn-row">
+          <button class="btn secondary" onclick="setScreen(1)">Regresar</button>
+          <button class="btn warning" onclick="checkMulti()" ${state.completed.multi ? "disabled" : ""}>Verificar respuestas</button>
+          <button class="btn" id="next2" onclick="setScreen(3)" ${state.completed.multi ? "" : "disabled"}>Siguiente misión</button>
+        </div>
+        `,
+        "200 puntos"
+      );
+    }
+
+    document.addEventListener("click", function(e){
+      if(e.target.classList.contains("chip") && !state.completed.multi){
+        e.target.classList.toggle("selected");
+      }
+    });
+
+    function checkMulti(){
+      if(state.completed.multi) return;
+      const chips = [...document.querySelectorAll("#multi .chip")];
+      let correct = 0;
+      let totalCorrect = chips.filter(c=>c.dataset.correct==="true").length;
+      let wrong = 0;
+
+      chips.forEach(c=>{
+        const isCorrect = c.dataset.correct === "true";
+        const selected = c.classList.contains("selected");
+        if(isCorrect && selected){
+          correct++;
+          c.classList.add("correct");
+        }else if(!isCorrect && selected){
+          wrong++;
+          c.classList.add("incorrect");
+        }else if(isCorrect && !selected){
+          c.classList.add("incorrect");
+        }
+        c.disabled = true;
+      });
+
+      const earned = Math.max(0, Math.round((correct/totalCorrect)*200) - wrong*25);
+      addScore(earned);
+      state.completed.multi = true;
+
+      const feedback = document.getElementById("feedback2");
+      feedback.style.display = "block";
+      if(earned >= 150){
+        feedback.className = "feedback good";
+        feedback.textContent = `Buen desempeño. Obtuviste ${earned} puntos. Identificaste los temas centrales vinculados con los ODS.`;
+        unlockBadge(1, "Conector Global");
+      }else{
+        feedback.className = "feedback bad";
+        feedback.textContent = `Obtuviste ${earned} puntos. Revisa que los ODS buscan equilibrio social, ambiental y económico; no promueven consumo ilimitado ni competencia sin ética.`;
+      }
+      save();
+      document.getElementById("next2").disabled = false;
+    }
+
+    function mission3(){
+      const options = odsOptions.map(o=>`<option value="${o}">${o}</option>`).join("");
+      return gameShell(
+        "Misión 3",
+        "Relaciona problemas con el ODS correcto",
+        "Elige el ODS más adecuado para cada problema. Esta misión mide relación y clasificación.",
+        `
+        <div class="match-grid">
+          ${matchSelect("m1","Niñas y niños sin acceso regular a la escuela", options)}
+          ${matchSelect("m2","Contaminación de ríos y falta de agua potable", options)}
+          ${matchSelect("m3","Desigualdad salarial entre hombres y mujeres", options)}
+          ${matchSelect("m4","Uso excesivo de plásticos desechables", options)}
+          ${matchSelect("m5","Aumento de temperaturas extremas e inundaciones", options)}
+        </div>
+        <div class="feedback" id="feedback3"></div>
+        <div class="btn-row">
+          <button class="btn secondary" onclick="setScreen(2)">Regresar</button>
+          <button class="btn warning" onclick="checkMatch()" ${state.completed.match ? "disabled" : ""}>Evaluar relación</button>
+          <button class="btn" id="next3" onclick="setScreen(4)" ${state.completed.match ? "" : "disabled"}>Siguiente misión</button>
+        </div>
+        `,
+        "200 puntos"
+      );
+    }
+
+    function matchSelect(id, label, options){
+      return `
+      <div class="match-card">
+        <label for="${id}">${label}</label>
+        <select id="${id}">
+          <option value="">Selecciona un ODS</option>
+          ${options}
+        </select>
+      </div>`;
+    }
+
+    function checkMatch(){
+      if(state.completed.match) return;
+      const answers = {
+        m1:"ODS 4 Educación de calidad",
+        m2:"ODS 6 Agua limpia y saneamiento",
+        m3:"ODS 5 Igualdad de género",
+        m4:"ODS 12 Producción y consumo responsables",
+        m5:"ODS 13 Acción por el clima"
+      };
+      let correct = 0;
+      Object.keys(answers).forEach(id=>{
+        const el = document.getElementById(id);
+        if(el.value === answers[id]){
+          correct++;
+          el.style.borderColor = "var(--verde)";
+          el.style.background = "#ecfdf5";
+        }else{
+          el.style.borderColor = "var(--rojo)";
+          el.style.background = "#fef2f2";
+        }
+        el.disabled = true;
+      });
+      const earned = correct * 40;
+      addScore(earned);
+      state.completed.match = true;
+
+      const feedback = document.getElementById("feedback3");
+      feedback.style.display = "block";
+      if(correct >= 4){
+        feedback.className = "feedback good";
+        feedback.textContent = `Excelente. Relacionaste ${correct} de 5 problemas. Obtuviste ${earned} puntos.`;
+        unlockBadge(1, "Conector Global");
+      }else{
+        feedback.className = "feedback bad";
+        feedback.textContent = `Relacionaste ${correct} de 5 problemas. Obtuviste ${earned} puntos. Revisa el vínculo entre problema, objetivo y acción.`;
+      }
+      save();
+      document.getElementById("next3").disabled = false;
+    }
+
+    function mission4(){
+      return gameShell(
+        "Misión 4",
+        "Toma una decisión sostenible",
+        "Lee el caso y elige la acción más pertinente. Esta misión mide aplicación del conocimiento a una situación escolar.",
+        `
+        <div class="result-box">
+          <h3>Caso</h3>
+          <p>En tu escuela se genera mucha basura después del receso. La mayor parte proviene de botellas, envolturas y recipientes desechables. La dirección pide una propuesta viable para reducir el problema.</p>
+        </div>
+        <h3>¿Qué acción se relaciona mejor con los ODS?</h3>
+        <div class="answers" id="answers4">
+          <button class="answer" onclick="selectScenario(this, false)">Quemar la basura para eliminarla rápido.</button>
+          <button class="answer" onclick="selectScenario(this, true)">Separar residuos, reducir plásticos y promover consumo responsable.</button>
+          <button class="answer" onclick="selectScenario(this, false)">Ignorar el problema porque no afecta directamente la calificación.</button>
+          <button class="answer" onclick="selectScenario(this, false)">Comprar más botes sin modificar hábitos de consumo.</button>
+        </div>
+        <div class="feedback" id="feedback4"></div>
+        <div class="btn-row">
+          <button class="btn secondary" onclick="setScreen(3)">Regresar</button>
+          <button class="btn" id="next4" onclick="setScreen(5)" ${state.completed.scenario ? "" : "disabled"}>Reto final</button>
+        </div>
+        `,
+        "200 puntos"
+      );
+    }
+
+    function selectScenario(btn, correct){
+      if(state.completed.scenario) return;
+      const all = document.querySelectorAll("#answers4 .answer");
+      all.forEach(a=>a.disabled = true);
+      btn.classList.add(correct ? "correct" : "incorrect");
+
+      const feedback = document.getElementById("feedback4");
+      feedback.style.display = "block";
+      if(correct){
+        feedback.className = "feedback good";
+        feedback.textContent = "Correcto. La mejor respuesta modifica hábitos, reduce residuos y permite conectar la acción con ODS 12, ODS 13 y ODS 11.";
+        addScore(200);
+        unlockBadge(2, "Tomador de Decisiones");
+      }else{
+        feedback.className = "feedback bad";
+        feedback.textContent = "La decisión no atiende la causa del problema. Una solución sostenible debe reducir, separar, educar y medir avances.";
+      }
+      state.completed.scenario = true;
+      save();
+      document.getElementById("next4").disabled = false;
+    }
+
+    function mission5(){
+      return gameShell(
+        "Misión 5",
+        "Diseña tu acción por los ODS",
+        "Propón una acción real que puedas aplicar en tu escuela o comunidad. Esta misión mide aplicación, argumentación e indicador de avance.",
+        `
+        <div class="match-grid">
+          <div class="match-card">
+            <label for="problema">Problema identificado</label>
+            <textarea id="problema" placeholder="Ejemplo: Exceso de botellas de plástico en la escuela.">${state.proposal.problema || ""}</textarea>
+          </div>
+          <div class="match-card">
+            <label for="ods">ODS relacionado</label>
+            <select id="ods">
+              <option value="">Selecciona un ODS</option>
+              ${odsOptions.map(o=>`<option value="${o}" ${state.proposal.ods===o ? "selected":""}>${o}</option>`).join("")}
+            </select>
+          </div>
+          <div class="match-card">
+            <label for="accion">Acción concreta</label>
+            <textarea id="accion" placeholder="Ejemplo: Campaña de uso de termos reutilizables durante cuatro semanas.">${state.proposal.accion || ""}</textarea>
+          </div>
+          <div class="match-card">
+            <label for="indicador">Indicador de avance</label>
+            <textarea id="indicador" placeholder="Ejemplo: Número de botellas recolectadas antes y después de la campaña.">${state.proposal.indicador || ""}</textarea>
+          </div>
+        </div>
+
+        <div class="rubric">
+          <div><b>Problema</b><br>Debe ser claro y observable.</div>
+          <div><b>ODS</b><br>Debe estar correctamente vinculado.</div>
+          <div><b>Acción</b><br>Debe ser viable y concreta.</div>
+          <div><b>Indicador</b><br>Debe permitir medir avance.</div>
+        </div>
+
+        <div class="feedback" id="feedback5"></div>
+        <div class="btn-row">
+          <button class="btn secondary" onclick="setScreen(4)">Regresar</button>
+          <button class="btn warning" onclick="checkFinal()" ${state.completed.final ? "disabled" : ""}>Enviar acción</button>
+          <button class="btn" id="finish" onclick="setScreen(6)" ${state.completed.final ? "" : "disabled"}>Ver resultado</button>
+        </div>
+        `,
+        "300 puntos"
+      );
+    }
+
+    function checkFinal(){
+      if(state.completed.final) return;
+      const problema = document.getElementById("problema").value.trim();
+      const ods = document.getElementById("ods").value.trim();
+      const accion = document.getElementById("accion").value.trim();
+      const indicador = document.getElementById("indicador").value.trim();
+
+      state.proposal = {problema, ods, accion, indicador};
+
+      let earned = 0;
+      if(problema.length >= 20) earned += 75;
+      if(ods) earned += 75;
+      if(accion.length >= 25) earned += 75;
+      if(indicador.length >= 20) earned += 75;
+
+      const feedback = document.getElementById("feedback5");
+      feedback.style.display = "block";
+
+      if(earned >= 225){
+        feedback.className = "feedback good";
+        feedback.textContent = `Acción aceptada. Obtuviste ${earned} puntos. Tu propuesta incluye problema, ODS, acción e indicador.`;
+        unlockBadge(3, "Agente de Cambio");
+      }else{
+        feedback.className = "feedback bad";
+        feedback.textContent = `Obtuviste ${earned} puntos. Completa mejor la propuesta: describe el problema, selecciona un ODS, plantea una acción viable y define un indicador medible.`;
+      }
+
+      addScore(earned);
+      state.completed.final = true;
+      save();
+      document.getElementById("finish").disabled = false;
+    }
+
+
+    function getLeaderboard(){
+      try{
+        return JSON.parse(localStorage.getItem("misionODSLeaderboard") || "[]");
+      }catch(e){
+        return [];
+      }
+    }
+
+    function saveLeaderboard(){
+      const board = getLeaderboard();
+      const badgesCount = state.badges.filter(Boolean).length;
+      const name = (state.student || "Jugador / Equipo").trim();
+
+      const record = {
+        id: state.gameId || Date.now().toString(),
+        name,
+        score: state.score,
+        rank: getRank(),
+        badges: badgesCount,
+        date: new Date().toLocaleString("es-MX"),
+        proposal: state.proposal
+      };
+
+      const existingIndex = board.findIndex(item => item.id === record.id);
+      if(existingIndex >= 0){
+        board[existingIndex] = record;
+      }else{
+        board.push(record);
+      }
+
+      board.sort((a,b) => {
+        if(b.score !== a.score) return b.score - a.score;
+        if(b.badges !== a.badges) return b.badges - a.badges;
+        return String(b.date).localeCompare(String(a.date));
+      });
+
+      localStorage.setItem("misionODSLeaderboard", JSON.stringify(board.slice(0, 50)));
+      state.savedToLeaderboard = true;
+      save();
+      showToast("Resultado guardado en mejores jugadores.");
+      render();
+    }
+
+    function leaderboardHTML(){
+      const board = getLeaderboard().slice(0, 10);
+      if(board.length === 0){
+        return `<div class="leaderboard-empty">Aún no hay resultados guardados. Al concluir la misión, guarda el resultado para crear el listado de mejores jugadores.</div>`;
+      }
+
+      const rows = board.map((item, index)=>{
+        const medal = index === 0 ? "🥇" : index === 1 ? "🥈" : index === 2 ? "🥉" : (index + 1);
+        return `
+          <tr class="${index === 0 ? "top1" : ""}">
+            <td>${medal}</td>
+            <td>${escapeHtml(item.name)}</td>
+            <td>${item.score} XP</td>
+            <td>${escapeHtml(item.rank || "Sin rango")}</td>
+            <td>${item.badges || 0}/4</td>
+            <td>${escapeHtml(item.date || "")}</td>
+          </tr>
+        `;
+      }).join("");
+
+      return `
+        <table class="leaderboard" aria-label="Listado de mejores jugadores">
+          <thead>
+            <tr>
+              <th>Lugar</th>
+              <th>Jugador/equipo</th>
+              <th>Puntaje</th>
+              <th>Rango</th>
+              <th>Insignias</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function clearLeaderboard(){
+      const ok = confirm("¿Deseas borrar todo el listado de mejores jugadores de este navegador?");
+      if(!ok) return;
+      localStorage.removeItem("misionODSLeaderboard");
+      showToast("Listado de mejores jugadores borrado.");
+      render();
+    }
+
+    function exportLeaderboardCSV(){
+      const board = getLeaderboard();
+      if(board.length === 0){
+        showToast("No hay resultados para exportar.");
+        return;
+      }
+
+      const headers = ["Lugar","Jugador o equipo","Puntaje","Rango","Insignias","Fecha","Problema","ODS","Accion","Indicador"];
+      const rows = board.map((item, index)=>[
+        index + 1,
+        item.name,
+        item.score,
+        item.rank,
+        item.badges,
+        item.date,
+        item.proposal?.problema || "",
+        item.proposal?.ods || "",
+        item.proposal?.accion || "",
+        item.proposal?.indicador || ""
+      ]);
+
+      const csv = [headers, ...rows]
+        .map(row => row.map(value => `"${String(value).replaceAll('"','""')}"`).join(","))
+        .join("\n");
+
+      const blob = new Blob(["\ufeff" + csv], {type:"text/csv;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mejores_jugadores_mision_ods.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function finalScreen(){
+      if(!state.savedToLeaderboard){
+        const board = getLeaderboard();
+        const badgesCount = state.badges.filter(Boolean).length;
+        const record = {
+          id: state.gameId || Date.now().toString(),
+          name: (state.student || "Jugador / Equipo").trim(),
+          score: state.score,
+          rank: getRank(),
+          badges: badgesCount,
+          date: new Date().toLocaleString("es-MX"),
+          proposal: state.proposal
+        };
+        const existingIndex = board.findIndex(item => item.id === record.id);
+        if(existingIndex >= 0) board[existingIndex] = record;
+        else board.push(record);
+        board.sort((a,b) => {
+          if(b.score !== a.score) return b.score - a.score;
+          if(b.badges !== a.badges) return b.badges - a.badges;
+          return String(b.date).localeCompare(String(a.date));
+        });
+        localStorage.setItem("misionODSLeaderboard", JSON.stringify(board.slice(0, 50)));
+        state.savedToLeaderboard = true;
+        save();
+      }
+
+      const name = state.student || "Jugador / Equipo";
+      const date = new Date().toLocaleDateString("es-MX");
+      return gameShell(
+        "Resultado final",
+        "Misión completada",
+        "Revisa tu rango, insignias y propuesta final. Puedes imprimir esta pantalla como evidencia de participación.",
+        `
+        <div class="certificate">
+          <h2>Certificado de Guardián ODS</h2>
+          <p>Se reconoce a <b>${escapeHtml(name)}</b> por completar la actividad gamificada <b>Misión ODS: Guardianes de la Agenda 2030</b>.</p>
+          <p><b>Puntaje final:</b> ${state.score} / 900</p>
+          <p><b>Rango obtenido:</b> ${getRank()}</p>
+          <p><b>Fecha:</b> ${date}</p>
+        </div>
+
+        <div class="result-box">
+          <h3>Mi acción por los ODS</h3>
+          <p><b>Problema:</b> ${escapeHtml(state.proposal.problema || "No registrado")}</p>
+          <p><b>ODS relacionado:</b> ${escapeHtml(state.proposal.ods || "No registrado")}</p>
+          <p><b>Acción concreta:</b> ${escapeHtml(state.proposal.accion || "No registrada")}</p>
+          <p><b>Indicador:</b> ${escapeHtml(state.proposal.indicador || "No registrado")}</p>
+        </div>
+
+        <div class="result-box">
+          <h3>Mejores jugadores</h3>
+          <p class="mini-note">Este ranking se guarda en el navegador/dispositivo donde se juega. Para un ranking grupal en clase, usen el mismo equipo o exporten el CSV y consoliden los resultados.</p>
+          ${leaderboardHTML()}
+        </div>
+
+        <div class="result-box">
+          <h3>Reflexión final</h3>
+          <p>¿Cuál ODS consideras más urgente en tu comunidad y qué acción real podrías iniciar esta semana?</p>
+          <textarea placeholder="Escribe aquí tu reflexión final."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn secondary" onclick="setScreen(5)">Regresar al reto final</button>
+          <button class="btn warning" onclick="saveLeaderboard()" ${state.savedToLeaderboard ? "disabled" : ""}>${state.savedToLeaderboard ? "Resultado guardado" : "Guardar en mejores jugadores"}</button>
+          <button class="btn secondary" onclick="exportLeaderboardCSV()">Exportar ranking CSV</button>
+          <button class="btn secondary" onclick="clearLeaderboard()">Borrar ranking</button>
+          <button class="btn warning" onclick="window.print()">Imprimir evidencia</button>
+          <button class="btn" onclick="resetGame()">Nueva partida</button>
+        </div>
+        `
+      );
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    load();
+    render();
+  </script>
+</body>
+</html>
